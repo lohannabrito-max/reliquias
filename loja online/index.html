@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reliquias — Loja de Colecionador</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <header class="header">
+      <div class="logo">Reliquias🏆
+      <nav class="nav-links">
+        <button class="nav-btn active" onclick="setSection('loja', this)">Loja</button>
+        <button class="nav-btn" onclick="setSection('sobre', this)">Sobre</button>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart()">
+        Carrinho <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <!-- SEÇÃO LOJA -->
+    <div id="section-loja">
+      <div class="hero">
+        <h1>Colecione o que <span>você ama</span></h1>
+        <p>Itens exclusivos das suas séries favoritas💖🎬</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filter('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filter('supernatural', this)">Supernatural</button>
+        <button class="filter-btn" onclick="filter('the-walking-dead', this)">The Walking Dead</button>
+        <button class="filter-btn" onclick="filter('game-of-thrones', this)">Game of Thrones</button>
+        <button class="filter-btn" onclick="filter('friends', this)">Friends</button>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+
+    <!-- SEÇÃO SOBRE -->
+    <div id="section-sobre" class="sobre-section" style="display: none;">
+      <h2>Sobre a Reliquias🏆</h2>
+      <p>Somos uma loja especializada em produtos de colecionador para fãs apaixonados por séries. Cada item é selecionado com cuidado para garantir autenticidade e qualidade.</p>
+      <p>Nosso catálogo abrange as maiores séries do mundo — de Dean Winchester caçando demônios até a luta pelo Trono de Ferro.</p>
+    </div>
+
+  </div>
+
+  <!-- OVERLAY DO CARRINHO -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+  <!-- PAINEL DO CARRINHO -->
+  <div class="cart-panel" id="cart-panel">
+    <button class="close-btn" onclick="toggleCart()">&#215;</button>
+    <div class="cart-title">Seu carrinho</div>
+    <div id="cart-items"></div>
+    <div id="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-value">R$ 0,00</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Finalizar compra</button>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
